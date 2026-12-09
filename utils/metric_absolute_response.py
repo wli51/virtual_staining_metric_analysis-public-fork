@@ -24,13 +24,8 @@ import numpy as np
 import pandas as pd
 import tifffile as tiff
 import torch
-from torch.nn.functional import l1_loss
-from torchmetrics.functional.image import (
-    peak_signal_noise_ratio,
-    structural_similarity_index_measure,
-)
 
-from .custom_metrics import ForegroundPSNR, ForegroundSSIM, ReusableDISTS, ReusableLPIPS
+from .iqa_metrics.metrics import build_metric_specs
 from .metric_spec import MetricSpec
 
 
@@ -79,45 +74,7 @@ def build_absolute_response_metric_specs() -> dict[str, MetricSpec]:
         Mapping from metric name to configured metric specification.
     :rtype: dict[str, MetricSpec]
     """
-    return {
-        "ssim": MetricSpec(
-            name="ssim",
-            metric=structural_similarity_index_measure,
-            kwargs={"data_range": 1.0, "reduction": "none"},
-        ),
-        "psnr": MetricSpec(
-            name="psnr",
-            metric=peak_signal_noise_ratio,
-            kwargs={"data_range": 1.0, "reduction": "none", "dim": (1, 2, 3)},
-        ),
-        "mae": MetricSpec(
-            name="mae",
-            metric=l1_loss,
-            kwargs={"reduction": "none"},
-        ),
-        "lpips": MetricSpec(
-            name="lpips",
-            metric=ReusableLPIPS(normalize=True),
-            kwargs={"reduction": "none"},
-            input_channels=3,
-        ),
-        "dists": MetricSpec(
-            name="dists",
-            metric=ReusableDISTS(),
-            kwargs={"reduction": "none"},
-            input_channels=3,
-        ),
-        "foreground_ssim": MetricSpec(
-            name="foreground_ssim",
-            metric=ForegroundSSIM(data_range=(0.0, 1.0)),
-            kwargs={"reduction": "none"},
-        ),
-        "foreground_psnr": MetricSpec(
-            name="foreground_psnr",
-            metric=ForegroundPSNR(data_range=(0.0, 1.0)),
-            kwargs={"reduction": "none"},
-        ),
-    }
+    return build_metric_specs()
 
 
 def validate_reference_image(image: np.ndarray) -> np.ndarray:
