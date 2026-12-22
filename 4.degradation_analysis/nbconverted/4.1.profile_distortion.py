@@ -2,10 +2,9 @@
 # coding: utf-8
 
 # # Paired CP and MorphEm profile distortion
-# Sample nuclei once across production sources and post-QC CP groups, visiting distinct physical wells before repeating any.
+# Sample up to 500 nuclei per cell line across production sources and post-QC CP groups, visiting distinct physical wells before repeating any.
 # A matched cell can contribute multiple nuclei.
 # Match MorphEm by FOV and nucleus ID, then compare each nucleus with its undegraded reference at each blur level before averaging.
-# The small sample keeps pairwise clustering tractable.
 
 # In[1]:
 
@@ -22,7 +21,7 @@ from utils.analysis.morphem import single_cell_morphem
 from utils.analysis.profile_plots import profile_maps
 
 results = project / '4.degradation_analysis/results/4.1.profile_distortion'
-sample, positions = sample_cp(per_line=12, seed=42)
+sample, positions = sample_cp(per_line=500, seed=42)
 print(f'{len(sample)} nuclei · {sample.cell_line.nunique()} cell lines · {sample.groupby(WELL).ngroups} wells')
 
 
@@ -36,7 +35,7 @@ print(f'{len(sample)} nuclei · {sample.cell_line.nunique()} cell lines · {samp
 # The exported fine maps retain individual nuclei and show absolute changes in reference SD units, with a separate color scale.
 # MorphEm uses the full retained reference cohort for each channel dimension and excludes nonfinite or nonpositive scales.
 
-# In[2]:
+# In[ ]:
 
 
 cp = single_cell_cp(sample, positions)
@@ -60,7 +59,7 @@ print(f'{len(paths)} PNGs: {len(cp_paths)} CP (including stitched), {len(morph_p
 # After a gap, it appends five MorphEm channels ranked by decreasing mean distance.
 # Both blocks use the same CP bulk color scale, so MorphEm changes neither the CP order nor the color limits.
 
-# In[3]:
+# In[ ]:
 
 
 family = cp_orders['family']

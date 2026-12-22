@@ -2,11 +2,11 @@
 # coding: utf-8
 
 # # Do image quality metrics track CP and MorphEm distortion at fixed blur?
-# Match production IQA and profiles by source fingerprint, FOV and nucleus ID using the full cohort retained across all ten CP groups, not the sample in 4.1.
+# Match production IQA and profiles by source fingerprint, FOV and nucleus ID using the 4.1 sample of up to 500 nuclei per cell line.
 # Reverse SSIM, PSNR, their foreground versions and spectral PCC; keep MAE, LPIPS and DISTS in their original direction.
 # Positive correlations mean higher loss accompanies greater profile distortion.
 
-# In[1]:
+# In[ ]:
 
 
 import sys
@@ -30,7 +30,7 @@ fields = {}
 scores = {method: {} for method in labels}
 for backend, analyze in [('CP', joint_cp), ('MorphEm', joint_morphem)]:
     (results / backend.lower()).mkdir(parents=True, exist_ok=True)
-    data, rho, support, bin_r = analyze(bins=bins)
+    data, rho, support, bin_r = analyze(bins=bins, per_line=500)
     fields[backend] = data
     scores['spearman'][backend] = rho
     scores['quantile'][backend] = bin_r

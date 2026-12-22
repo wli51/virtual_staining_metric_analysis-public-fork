@@ -2,7 +2,7 @@
 # coding: utf-8
 
 # # Well-level CP and MorphEm retrieval across blur
-# Use all production nuclei retained by both backends across all levels, matching by `fov_id` and `object_id` and aligning levels by `source_id`.
+# Use the 4.1 sample of up to 500 nuclei per cell line retained by both backends, matching by `fov_id` and `object_id` and aligning levels by `source_id`.
 # Average nuclei within each FOV, then average FOVs equally within each physical well (plate, well).
 # Use reference-standardized, pruned CP features and unscaled MorphEm embeddings.
 # L2-normalize each well vector per CP compartment–channel group or MorphEm channel, then concatenate and normalize again so groups contribute equally within each backend.
@@ -22,7 +22,7 @@ from utils.analysis.retrieval import plot_retrieval, retrieval_map, well_profile
 output_dir = project / '4.degradation_analysis/results/4.3.well_profile_retrieval'
 output_dir.mkdir(parents=True, exist_ok=True)
 
-wells, sigma, profiles = well_profiles()
+wells, sigma, profiles = well_profiles(per_line=500)
 print(f'{wells.nuclei.sum():,} nuclei · {wells.fovs.sum():,} FOVs · {len(wells)} wells · '
       f'{wells.Metadata_Plate.nunique()} plates · {wells.cell_line.nunique()} cell lines')
 print('Levels × wells × features:', {k: v.shape for k, v in profiles.items()})
