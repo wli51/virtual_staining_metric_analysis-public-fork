@@ -100,14 +100,14 @@ def morphem_distances(folder: Path, index: pd.Index, source_id: str) -> tuple[np
     return whole, pd.DataFrame(groups, index=index).rename_axis(columns="channel")
 
 
-def joint_cp(*, bins: int | None = None):
+def joint_cp(*, bins: int | None = None, per_line: int | None = None):
     """Compute joint CP profile space metrics, optionally appending correlations of paired quantile bins."""
-    return _joint("cp", bins=bins)
+    return _joint("cp", bins=bins, per_line=per_line)
 
 
-def joint_morphem(*, bins: int | None = None):
+def joint_morphem(*, bins: int | None = None, per_line: int | None = None):
     """Compute joint MorphEm profile space metrics, optionally appending correlations of paired quantile bins."""
-    return _joint("morphem", bins=bins)
+    return _joint("morphem", bins=bins, per_line=per_line)
 
 
 def binned_corr(values: pd.DataFrame, bins: int = 20) -> pd.DataFrame:
@@ -126,7 +126,7 @@ def binned_corr(values: pd.DataFrame, bins: int = 20) -> pd.DataFrame:
     return values.corr(method=paired, min_periods=3)
 
 
-def _joint(backend: str, *, bins: int | None = None):
+def _joint(backend: str, *, bins: int | None = None, per_line: int | None = None):
     """Compute joint profile space metrics for the specified backend, optionally using binned correlations."""
     paths = WorkflowPaths(load_project_config())
     root = paths.reference.parent / "iqa_metrics" / "production"
@@ -137,7 +137,7 @@ def _joint(backend: str, *, bins: int | None = None):
     cohort = json.loads((profiles / "run.json").read_text())["cohort"]
     if spec["profiling_cohort"] != cohort or spec["channels"] != cohort["channels"]:
         raise ValueError(f"Expected matched production {backend} and IQA runs")
-    sample, positions = sample_cp(per_line=None)
+    sample, positions = sample_cp(per_line=per_line)
 
     # Initialize containers for storing computed metrics and intermediate results.
     points, correlations, support, distortion = {}, {}, {}, []

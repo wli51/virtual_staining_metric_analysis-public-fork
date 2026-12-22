@@ -40,10 +40,10 @@ def unit(x):
     return x / norm
 
 
-def well_profiles():
+def well_profiles(*, per_line: int | None = None):
     """Return aligned metadata, blur sigmas and unit descriptors (level × well × feature)."""
     paths = WorkflowPaths(load_project_config())
-    _, positions = sample_cp(per_line=None)
+    _, positions = sample_cp(per_line=per_line)
     root = paths.morphem_profiles / "report/processed/joint"
     qc = pd.read_parquet(root / "object_qc.parquet")
     retained = qc.loc[qc.retained].set_index(IDS)
