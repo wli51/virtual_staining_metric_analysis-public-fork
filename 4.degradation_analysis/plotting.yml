@@ -1,0 +1,5 @@
+channels: [conda-forge, bioconda, nodefaults]
+dependencies:
+  - r-base=4.2
+  - bioconductor-complexheatmap=2.14
+  - r-circlize
