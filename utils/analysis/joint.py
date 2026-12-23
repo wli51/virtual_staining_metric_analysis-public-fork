@@ -29,8 +29,8 @@ SIGN = {
 }
 
 
-def metric_losses(root: Path, spec: dict, i: int, index: pd.Index) -> pd.DataFrame:
-    """Compute metric losses for a given specification and index."""
+def metric_values(root: Path, spec: dict, i: int, index: pd.Index) -> pd.DataFrame:
+    """Read one production source in nucleus order, retaining native metric directions."""
     files = [root / "shards" / f"{fid}.{i}.parquet" for fid in index.unique("fov_id")]
     fields = IDS + ["channel", "metric_name", "metric_value", "source_id"]
     parts = []
@@ -42,7 +42,12 @@ def metric_losses(root: Path, spec: dict, i: int, index: pd.Index) -> pd.DataFra
         parts.append(
             frame.pivot(index=IDS, columns=["channel", "metric_name"], values="metric_value")
         )
-    values = pd.concat(parts).loc[index].replace([np.inf, -np.inf], np.nan)
+    return pd.concat(parts).loc[index].replace([np.inf, -np.inf], np.nan)
+
+
+def metric_losses(root: Path, spec: dict, i: int, index: pd.Index) -> pd.DataFrame:
+    """Orient each metric so higher values indicate greater loss."""
+    values = metric_values(root, spec, i, index)
     return values.mul(pd.Series(SIGN).loc[spec["metrics"]], axis=1, level="metric_name")
 
 
