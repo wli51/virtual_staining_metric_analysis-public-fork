@@ -6,7 +6,7 @@
 # Reverse SSIM, PSNR, their foreground versions and spectral PCC; keep MAE, LPIPS and DISTS in their original direction.
 # Positive correlations mean higher loss accompanies greater profile distortion.
 
-# In[ ]:
+# In[1]:
 
 
 import sys

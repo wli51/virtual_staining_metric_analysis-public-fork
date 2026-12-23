@@ -35,7 +35,7 @@ print(f'{len(sample)} nuclei · {sample.cell_line.nunique()} cell lines · {samp
 # The exported fine maps retain individual nuclei and show absolute changes in reference SD units, with a separate color scale.
 # MorphEm uses the full retained reference cohort for each channel dimension and excludes nonfinite or nonpositive scales.
 
-# In[ ]:
+# In[2]:
 
 
 cp = single_cell_cp(sample, positions)
@@ -59,7 +59,7 @@ print(f'{len(paths)} PNGs: {len(cp_paths)} CP (including stitched), {len(morph_p
 # After a gap, it appends five MorphEm channels ranked by decreasing mean distance.
 # Both blocks use the same CP bulk color scale, so MorphEm changes neither the CP order nor the color limits.
 
-# In[ ]:
+# In[3]:
 
 
 family = cp_orders['family']
